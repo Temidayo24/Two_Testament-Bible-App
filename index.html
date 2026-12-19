@@ -636,18 +636,18 @@ function sbShim(){
   return { doc(path){
     if (path.startsWith(mcol + '/')){
       const key = path.slice(mcol.length + 1);
-      return { set: async data => ok(await sb.from('marks').upsert({ household: HH, person: uid, key, data }, { onConflict: 'household,person,key' })),
-               delete: async () => ok(await sb.from('marks').delete().eq('person', uid).eq('key', key)) };
+      return { set: async data => ok(await sb.from('tt_marks').upsert({ household: HH, person: uid, key, data }, { onConflict: 'household,person,key' })),
+               delete: async () => ok(await sb.from('tt_marks').delete().eq('person', uid).eq('key', key)) };
     }
     const day = parseInt(path.split('/').pop().slice(1), 10);
-    return { set: async x => ok(await sb.from('progress').upsert({ household: HH, person: uid, day, date: x.date }, { onConflict: 'household,person,day' })),
-             delete: async () => ok(await sb.from('progress').delete().eq('person', uid).eq('day', day)) };
+    return { set: async x => ok(await sb.from('tt_progress').upsert({ household: HH, person: uid, day, date: x.date }, { onConflict: 'household,person,day' })),
+             delete: async () => ok(await sb.from('tt_progress').delete().eq('person', uid).eq('day', day)) };
   } };
 }
 async function sbPull(){
   if (!uid) return;
   const me = uid;
-  const [p, m] = await Promise.all([sb.from('progress').select('day,date').eq('person', me), sb.from('marks').select('key,data').eq('person', me)]);
+  const [p, m] = await Promise.all([sb.from('tt_progress').select('day,date').eq('person', me), sb.from('tt_marks').select('key,data').eq('person', me)]);
   if (p.error || m.error || me !== uid) return;
   const rd = {}, rm = {};
   for (const r of p.data) rd[r.day] = r.date;
