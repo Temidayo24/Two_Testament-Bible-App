@@ -322,9 +322,10 @@ let db = null, uid = null, col = null;
 const textCache = {};
 
 function bookText(t, b){
-  const k = t + b;
-  if (!textCache[k]) textCache[k] = fetch('text/' + t + '/' + String(b+1).padStart(2,'0') + '.json').then(r => r.json());
-  return textCache[k];
+  // one file per translation (bible-web.json, bible-kjv.json), each a list of 66 books
+  if (!textCache[t]) textCache[t] = fetch('bible-' + t + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => { delete textCache[t]; throw e; });
+  return textCache[t].then(all => all[b]);
 }
 const niv = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=NIV';
 
