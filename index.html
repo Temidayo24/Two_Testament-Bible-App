@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Testaments devotional</title>
+<meta name="claude:search" content="A 365-day Bible reading plan and devotional that goes through the whole Bible led by the New Testament, showing where each New Testament passage quotes or alludes to the Old Testament. Readers switch between the World English Bible and King James Version, open each reading in the NIV, highlight verses in four colours and write notes on them, read a short reflection, tick each day complete and build a reading streak. Deep wine-red design with a day-by-day plan grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif:wght@600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0e);--ink:light-dark(#1c1215,#f3ecee);--soft:light-dark(#6b5a5f,#b9a8ad);--wine:#5b1a2b;--wine2:light-dark(#f6ecef,#2a1219);--line:light-dark(#eadde1,#3a2229);--acc:#e8b04b;--ok:light-dark(#2f6b4f,#7fcca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+button,.btn{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;border-radius:999px;border:0;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto}
+.label{font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.acct{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:28px}
+.acct input{display:block;width:100%;box-sizing:border-box;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.acct-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.linkbtn{background:none;color:var(--soft);padding:0 6px;text-decoration:underline}
+#who{position:fixed;inset:0;background:rgba(20,8,12,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+#who[hidden]{display:none}
+#who .in{background:var(--bg);border-radius:20px;padding:24px;max-width:420px;width:100%}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+
+<style>
+header{background:var(--wine);color:#fff;padding-block:14px 0;position:sticky;top:0;z-index:5;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+header.stuck{box-shadow:0 4px 16px rgba(0,0,0,.22)}
+[id]{scroll-margin-top:130px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font:600 20px/1.1 Fraunces,Georgia,serif;color:#fff;text-decoration:none}
+.seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.seg button{min-height:38px;background:transparent;color:#fff;padding:0 14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--wine)}
+nav.tabs{display:flex;gap:4px;margin-top:12px}
+nav.tabs a{font:600 15px/1 Inter,system-ui,sans-serif;color:#f3d9df;text-decoration:none;padding:14px 14px 12px;border-bottom:3px solid transparent}
+nav.tabs a[aria-current=page]{color:#fff;border-color:var(--acc)}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#today">Two Testaments</a>
+      <div class="seg" role="group" aria-label="Translation">
+        <button id="tr-web" type="button" aria-pressed="true">WEB</button>
+        <button id="tr-kjv" type="button" aria-pressed="false">KJV</button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#today" id="tab-today">Today</a>
+      <a href="#plan" id="tab-plan">Plan</a>
+      <a href="#notes" id="tab-notes">My notes</a>
+      <a href="#about" id="tab-about">About</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--wine);color:#fff;padding-block:26px 34px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.hero h1{font-size:clamp(36px,8vw,52px)}
+.hero .ref{font:600 19px/1.3 Inter,system-ui,sans-serif;color:#f6dfe5;margin:10px 0 0}
+.stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.stat b{display:block;font:600 34px/1 Fraunces,Georgia,serif;color:#fff}
+.stat span{font:500 13px/1.3 Inter,system-ui,sans-serif;color:#f0cbd4}
+.bar{height:8px;background:rgba(255,255,255,.18);border-radius:9px;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.bridge{width:132px;height:132px}
+.vod{margin-top:22px;background:rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.vod p{margin:6px 0 0;font-size:18px}
+.vod .label{color:#f0cbd4}
+@media(max-width:520px){.bridge{width:84px;height:84px}}
+</style>
+<section class="hero band" id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="label" style="color:#f0cbd4" id="hero-kicker">Your next reading</div>
+        <h1 id="hero-day">Day 1</h1>
+        <p class="ref" id="hero-ref">Loading the plan…</p>
+      </div>
+      <svg class="bridge" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
+        <circle id="ring" cx="60" cy="60" r="54" fill="none" stroke="#e8b04b" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 60 60)"/>
+        <rect x="30" y="40" width="26" height="40" rx="3" fill="#f6dfe5"/>
+        <rect x="64" y="40" width="26" height="40" rx="3" fill="#fff"/>
+        <path d="M56 46h8M56 74h8" stroke="#e8b04b" stroke-width="3"/>
+        <text x="43" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#5b1a2b">OT</text>
+        <text x="77" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#5b1a2b">NT</text>
+      </svg>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="st-streak">0</b><span>day streak</span></div>
+      <div class="stat"><b id="st-done">0</b><span>of 365 days done</span></div>
+      <div class="stat"><b id="st-best">0</b><span>best streak</span></div>
+    </div>
+    <div class="bar"><i id="st-bar"></i></div>
+    <div class="vod" id="vod" hidden>
+      <div class="label" id="vod-label">Verse for today</div>
+      <p id="vod-text"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding-block:28px 60px}
+.view[hidden]{display:none}
+.daynav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.ghost{background:var(--wine2);color:var(--ink)}
+.prime{background:var(--wine);color:#fff}
+h2.sec{font-size:26px;margin:34px 0 12px}
+.read{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.read summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px}
+.read summary::-webkit-details-marker{display:none}
+.read summary .t{font:600 17px/1.25 Inter,system-ui,sans-serif;flex:1}
+.tag{font:600 12px/1 Inter,system-ui,sans-serif;padding:6px 9px;border-radius:999px;background:var(--wine2);color:var(--soft);white-space:nowrap}
+.tag.nt{background:var(--wine);color:#fff}
+.tag.link{background:#fbe9c4;color:#5c3d05}
+.chev{transition:transform .2s}.read[open] .chev{transform:rotate(90deg)}
+.body{padding:4px 18px 16px;border-top:1px solid var(--line)}
+.body p{margin:8px 0}
+.vn{font:600 11px/1 Inter,system-ui,sans-serif;color:var(--soft);vertical-align:super;margin-right:3px}
+.niv{font:600 14px/1 Inter,system-ui,sans-serif;color:var(--wine);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+:root[data-theme=dark] .niv{color:#f2a9bb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .niv{color:#f2a9bb}}
+.empty{color:var(--soft);font-style:italic}
+.body p[data-k]{cursor:pointer;border-radius:6px;padding:2px 4px;margin-inline:-4px}
+.body p[data-k]:hover{outline:1px dashed var(--line)}
+.h-yellow{background:light-dark(#fff1b8,#5a4a12)}
+.h-green{background:light-dark(#d9f2df,#1f4a30)}
+.h-blue{background:light-dark(#dcebfb,#1d3a5c)}
+.h-pink{background:light-dark(#fbe0ea,#5a2236)}
+.has-note::after{content:" ✎";font:600 13px Inter,system-ui,sans-serif;color:var(--wine)}
+:root[data-theme=dark] .has-note::after{color:#f2a9bb}
+.bc-yellow{border-left-color:#e9c43b}.bc-green{border-left-color:#4fa66b}.bc-blue{border-left-color:#4a86c8}.bc-pink{border-left-color:#d46a8f}.bc-none{border-left-color:var(--line)}
+</style>
+<main class="band">
+<div class="wrap">
+
+<section class="view" id="v-today">
+  <div class="daynav">
+    <button class="ghost" id="prev" type="button" aria-label="Previous day">‹ Day <span id="prev-n"></span></button>
+    <button class="ghost" id="next" type="button" aria-label="Next day">Day <span id="next-n"></span> ›</button>
+  </div>
+
+  <h2 class="sec" style="margin-top:8px">Today's readings</h2>
+  <p class="label" id="read-note">Read the chapters first. The reflection follows below.</p>
+  <div id="readings"></div>
+
+  <style>
+  .pair{border-left:4px solid var(--acc);background:var(--wine2);border-radius:0 14px 14px 0;padding:14px 16px;margin-bottom:12px}
+  .pair .r{font:600 14px/1.3 Inter,system-ui,sans-serif;margin:0 0 4px}
+  .pair q{display:block;quotes:none;margin:0 0 12px}
+  .pair .arrow{font:600 13px/1 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 6px}
+  .kind{font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--soft)}
+  </style>
+  <div id="conn-wrap">
+    <h2 class="sec">Old Testament connections</h2>
+    <div id="conns"></div>
+  </div>
+
+  <style>
+  .devo h3{font-size:22px;margin:30px 0 8px}
+  .devo p{margin:0 0 14px}
+  .qbox{background:var(--wine);color:#fff;border-radius:18px;padding:20px 22px;margin-top:30px}
+  .qbox .label{color:#f0cbd4}
+  .qbox p{font-size:19px;margin:8px 0 0}
+  .done-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+  .gk{display:grid;gap:10px;margin-bottom:8px}
+  .gw{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .gw p{margin:6px 0 0}
+  .gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .gr{font:600 22px/1.2 "Noto Serif","Gentium Plus",Literata,Georgia,serif;color:var(--wine)}
+  :root[data-theme=dark] .gr{color:#f2a9bb}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gr{color:#f2a9bb}}
+  .tl{font-style:italic}
+  .gref{font:500 13px/1 Inter,system-ui,sans-serif;color:var(--soft);margin-left:auto}
+  #complete{min-height:56px;font-size:17px;padding:0 26px}
+  #complete.is-done{background:var(--ok);color:#fff}
+  </style>
+  <article class="devo" id="devo">
+    <h2 class="sec" id="devo-title"></h2>
+    <div id="devo-body"></div>
+  </article>
+
+  <div class="done-row">
+    <button class="prime" id="complete" type="button">Mark day complete</button>
+    <span class="label" id="save-note"></span>
+  </div>
+</section>
+
+<style>
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;background:var(--wine2);border:1px solid var(--line)}
+.sw.d{background:var(--ok);border-color:var(--ok)}.sw.c{background:#fff;border:2px solid var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.cell{min-height:52px;border-radius:12px;background:var(--wine2);color:var(--ink);border:1px solid var(--line);padding:0;justify-content:center;font:600 14px/1 Inter,system-ui,sans-serif}
+.cell.d{background:var(--ok);color:#fff;border-color:var(--ok)}
+.cell.c{border:2px solid var(--acc)}
+.cell.l::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:3px;align-self:flex-start;margin-top:12px}
+.month{font:600 15px/1 Inter,system-ui,sans-serif;margin:22px 0 10px;color:var(--soft)}
+</style>
+<section class="view" id="v-plan" hidden>
+  <h2 class="sec" style="margin-top:0">The whole Bible in 365 days</h2>
+  <p>Every day is led by a New Testament passage. The Old Testament chapters it quotes or alludes to are read alongside it, and the rest of the Old Testament fills in so that all 1,189 chapters are read once.</p>
+  <div class="legend label">
+    <span><i class="sw d"></i>Done</span><span><i class="sw c"></i>Next up</span><span><i class="sw"></i>To read</span><span>• Has Old Testament links</span>
+  </div>
+  <div id="planlist"></div>
+</section>
+
+<style>
+.note-item{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;border-left-width:6px}
+.note-item .r{font:600 15px/1.3 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.note-item q{display:block;quotes:none;margin:6px 0;color:var(--soft)}
+.note-item .n{margin:6px 0 0;white-space:pre-wrap}
+.note-item a{font:600 14px/1 Inter,system-ui,sans-serif;color:inherit;min-height:44px;display:inline-flex;align-items:center}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.filters button[aria-pressed=true]{background:var(--wine);color:#fff}
+</style>
+<section class="view" id="v-notes" hidden>
+  <h2 class="sec" style="margin-top:0">My highlights and notes</h2>
+  <p class="label">Tap any verse in a reading to highlight it or add a note.</p>
+  <div class="filters" role="group" aria-label="Show">
+    <button class="ghost" type="button" id="f-all" aria-pressed="true">All</button>
+    <button class="ghost" type="button" id="f-notes" aria-pressed="false">With notes</button>
+  </div>
+  <div id="notelist"></div>
+</section>
+
+<style>
+#v-about p,#v-about li{max-width:68ch}
+#v-about li{margin-bottom:8px}
+</style>
+<section class="view" id="v-about" hidden>
+  <div class="acct" id="acct" hidden>
+    <h2 class="sec" style="margin-top:0">Who is reading</h2>
+    <p>Reading as <b id="who-name"></b>. Progress, highlights and notes for each name sync to every device.</p>
+    <div class="acct-btns" id="who-btns"></div>
+  </div>
+  <h2 class="sec">How this plan works</h2>
+  <ul>
+    <li><b>Order.</b> The New Testament is read once over the year, from Matthew to Revelation. The 105 longest chapters are split into two days so that every day has a New Testament passage.</li>
+    <li><b>Old Testament.</b> Each day adds two or three Old Testament chapters. Chapters the New Testament passage quotes or alludes to come first. The rest of the Old Testament is read in order to fill the gaps, so all 929 Old Testament chapters are covered.</li>
+    <li><b>Connections.</b> Links come only from published lists of Old Testament quotations and allusions in the New Testament (bible-researcher.com and kalvesmaki.com, gathered in Luke Plant's Bible Quotation Database). If a passage has no listed link, it stands on its own. No links are made up. "Quotation" means both lists record it; "quotation or allusion" means one list records it.</li>
+    <li><b>Translations.</b> The World English Bible and the King James Version are public domain and built into the app. The NIV is copyrighted, so each reading has a link that opens it on Bible Gateway.</li>
+    <li><b>Streak.</b> Your streak counts the calendar days in a row on which you completed at least one day of the plan. It stays alive until the end of the day after your last completion.</li>
+    <li><b>Highlights and notes.</b> Tap any verse in a reading to highlight it or write a note. Everything you mark is collected under "My notes", with a link back to the day it came from. Highlights stay on the same verse whether you read in WEB or KJV.</li>
+    <li><b>Devotionals.</b> All 365 days are written, in the study format: historical setting, key Greek words (checked against the Nestle 1904 Greek New Testament), theology, the early church, and a study question.</li>
+  </ul>
+  <p class="label" id="store-note"></p>
+</section>
+
+</div>
+</main>
+
+<style>
+#sheet{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.18);border-radius:20px 20px 0 0;padding:16px max(5vw,16px) calc(16px + env(safe-area-inset-bottom,0px));z-index:10;max-height:85vh;overflow:auto}
+#sheet[hidden]{display:none}
+#sheet .in{max-width:760px;margin:0 auto}
+#sheet .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sheet .hd b{font:600 17px/1.3 Inter,system-ui,sans-serif}
+#sheet q{display:block;quotes:none;margin:8px 0 12px;color:var(--soft)}
+.colors{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.colors button{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--line);justify-content:center}
+.colors button[aria-pressed=true]{border:3px solid var(--ink)}
+#c-yellow{background:#fff1b8}#c-green{background:#d9f2df}#c-blue{background:#dcebfb}#c-pink{background:#fbe0ea}
+#c-none{background:var(--bg);color:var(--soft);font-size:13px;width:auto;border-radius:999px;padding:0 14px}
+#note-text{width:100%;min-height:96px;font:16px/1.5 Literata,Georgia,serif;color:var(--ink);background:var(--wine2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+<div id="who" hidden role="dialog" aria-modal="true" aria-labelledby="who-t">
+  <div class="in">
+    <h2 class="sec" id="who-t" style="margin-top:0">Who is reading?</h2>
+    <div class="acct-btns" id="who-first"></div>
+  </div>
+</div>
+<div id="sheet" hidden role="dialog" aria-modal="false" aria-labelledby="sheet-ref">
+  <div class="in">
+    <div class="hd"><b id="sheet-ref"></b><button class="ghost" type="button" id="sheet-close" aria-label="Close">Close</button></div>
+    <q id="sheet-text"></q>
+    <div class="label" style="margin-bottom:8px">Highlight</div>
+    <div class="colors" role="group" aria-label="Highlight colour">
+      <button type="button" id="c-yellow" data-c="yellow" aria-label="Yellow"></button>
+      <button type="button" id="c-green" data-c="green" aria-label="Green"></button>
+      <button type="button" id="c-blue" data-c="blue" aria-label="Blue"></button>
+      <button type="button" id="c-pink" data-c="pink" aria-label="Pink"></button>
+      <button type="button" id="c-none" data-c="" aria-label="No highlight">None</button>
+    </div>
+    <label class="label" for="note-text">Note</label>
+    <textarea id="note-text" placeholder="Write what this verse says to you…"></textarea>
+    <div class="sheet-actions">
+      <button class="prime" type="button" id="sheet-save">Save</button>
+      <button class="ghost" type="button" id="sheet-del">Remove highlight and note</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(3, '0');
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const LS = { get(k, f){ try { const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); } catch { return f; } },
+             set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let BOOKS = [], PLAN = [], LINKS = [], DEVOS = {};
+let tr = LS.get('tt-tr', 'web');
+let done = LS.get('tt-done', {});      // { "12": "2027-01-12" }
+let viewDay = null;
+let db = null, uid = null, col = null;
+const textCache = {};
+
+function bookText(t, b){
+  const k = t + b;
+  if (!textCache[k]) textCache[k] = fetch('text/' + t + '/' + String(b+1).padStart(2,'0') + '.json').then(r => r.json());
+  return textCache[k];
+}
+const niv = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=NIV';
+
+function nextDay(){ for (let d = 1; d <= 365; d++) if (!done[d]) return d; return 365; }
+function streaks(){
+  const dates = new Set(Object.values(done));
+  const sorted = [...dates].sort();
+  let best = 0, run = 0, prev = null;
+  for (const s of sorted){
+    const d = new Date(s + 'T12:00:00');
+    run = prev && (d - prev) / 864e5 === 1 ? run + 1 : 1;
+    best = Math.max(best, run); prev = d;
+  }
+  const t = new Date(); t.setHours(12,0,0,0);
+  let cur = 0, c = new Date(t);
+  if (!dates.has(ymd(c))) c.setDate(c.getDate() - 1);
+  while (dates.has(ymd(c))){ cur++; c.setDate(c.getDate() - 1); }
+  return { cur, best };
+}
+
+function verseOfDay(p){
+  const dv = DEVOS[p.day];
+  return dv && dv.verse ? dv.verse : null;
+}
+function parseRef(ref){
+  const m = ref.match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/); if (!m) return null;
+  const b = BOOKS.findIndex(x => x.name === m[1]);
+  return b < 0 ? null : { b, c: +m[2], v1: +m[3], v2: +(m[4] || m[3]) };
+}
+async function verseText(b, c, v1, c2, v2){
+  const bk = await bookText(tr, b);
+  const out = [];
+  for (let ch = c; ch <= c2; ch++){
+    const vs = bk[ch-1] || [];
+    const a = ch === c ? v1 : 1, z = ch === c2 ? v2 : vs.length;
+    for (let v = a; v <= z; v++) if (vs[v-1]) out.push(vs[v-1]);
+  }
+  return out.join(' ');
+}
+
+function renderStats(){
+  const n = Object.keys(done).length, s = streaks();
+  $('st-streak').textContent = s.cur; $('st-done').textContent = n; $('st-best').textContent = s.best;
+  $('st-bar').style.width = (n / 365 * 100) + '%';
+  $('ring').setAttribute('stroke-dashoffset', 339.3 * (1 - n / 365));
+}
+
+async function renderHero(){
+  const d = viewDay, p = PLAN[d-1];
+  $('hero-kicker').textContent = done[d] ? 'Completed' : (d === nextDay() ? 'Your next reading' : 'Reading');
+  $('hero-day').textContent = 'Day ' + d;
+  $('hero-ref').textContent = [p.nt.ref, ...p.ot.map(o => o.ref)].join(' · ');
+  const ref = verseOfDay(p), r = ref && parseRef(ref);
+  $('vod').hidden = !r;
+  if (r){
+    const t = await verseText(r.b, r.c, r.v1, r.c, r.v2);
+    $('vod-label').textContent = 'Verse for today · ' + ref + ' (' + tr.toUpperCase() + ')';
+    $('vod-text').textContent = t; $('vod').hidden = false;
+  }
+}
+
+// ---------- highlights & notes ----------
+let marks = LS.get('tt-marks', {});   // { "39-3-16": {b,c,v,color,note,at} }
+let mcol = null, sheetKey = null, sheetColor = '', noteFilter = 'all';
+const mkey = (b, c, v) => b + '-' + c + '-' + v;
+const refOf = m => BOOKS[m.b].name + ' ' + m.c + ':' + m.v;
+
+function markClass(el){
+  const m = marks[el.dataset.k];
+  el.className = (m && m.color ? 'h-' + m.color : '') + (m && m.note ? ' has-note' : '');
+}
+function applyMarks(root){ root.querySelectorAll('p[data-k]').forEach(markClass); }
+
+async function openSheet(k){
+  const [b, c, v] = k.split('-').map(Number);
+  sheetKey = k;
+  const m = marks[k] || {};
+  sheetColor = m.color || '';
+  $('sheet-ref').textContent = BOOKS[b].name + ' ' + c + ':' + v + ' (' + tr.toUpperCase() + ')';
+  $('note-text').value = m.note || '';
+  setSheetColor(sheetColor);
+  $('sheet-del').hidden = !marks[k];
+  $('sheet').hidden = false;
+  $('sheet-text').textContent = (await bookText(tr, b))[c-1][v-1] || '';
+}
+function setSheetColor(c){
+  sheetColor = c;
+  document.querySelectorAll('.colors button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === c));
+}
+function closeSheet(){ $('sheet').hidden = true; sheetKey = null; }
+
+async function saveMark(k, data){
+  if (data) marks[k] = data; else delete marks[k];
+  LS.set('tt-marks', marks);
+  document.querySelectorAll('p[data-k="' + k + '"]').forEach(markClass);
+  if (!$('v-notes').hidden) renderNotes();
+  if (mcol){
+    try { if (data) await db.doc(mcol + '/' + k).set(data); else await db.doc(mcol + '/' + k).delete(); }
+    catch { $('save-note').textContent = 'Note saved on this device only'; }
+  }
+}
+
+function dayFor(m){
+  for (const p of PLAN){
+    if (p.nt.b === m.b && p.nt.c === m.c && m.v >= p.nt.v1 && m.v <= p.nt.v2) return p.day;
+    if (p.ot.some(o => o.b === m.b && o.c === m.c)) return p.day;
+  }
+  return null;
+}
+async function renderNotes(){
+  let list = Object.entries(marks).map(([k, m]) => ({ k, ...m }));
+  if (noteFilter === 'notes') list = list.filter(m => m.note);
+  list.sort((a, b) => a.b - b.b || a.c - b.c || a.v - b.v);
+  const box = $('notelist');
+  if (!list.length){ box.innerHTML = '<p class="empty">' + (noteFilter === 'notes' ? 'No notes yet.' : 'Nothing highlighted yet. Open a reading and tap a verse.') + '</p>'; return; }
+  box.innerHTML = list.map(m => {
+    const d = dayFor(m);
+    return '<div class="note-item bc-' + (m.color || 'none') + '" data-k="' + esc(m.k) + '"><div class="r"><span>' + esc(refOf(m)) + '</span>'
+      + (d ? '<a href="#day-' + d + '">Day ' + d + ' ›</a>' : '') + '</div><q></q>'
+      + (m.note ? '<p class="n">' + esc(m.note) + '</p>' : '') + '<button class="ghost" type="button" data-edit="' + esc(m.k) + '">Edit</button></div>';
+  }).join('');
+  for (const m of list){
+    const q = box.querySelector('[data-k="' + m.k + '"] q');
+    bookText(tr, m.b).then(bk => { q.textContent = bk[m.c-1][m.v-1] || ''; });
+  }
+}
+
+function readingCard(title, tagHtml, ref, loader){
+  const el = document.createElement('details');
+  el.className = 'read';
+  el.innerHTML = '<summary><span class="t">' + esc(title) + '</span>' + tagHtml + '<span class="chev" aria-hidden="true">›</span></summary><div class="body"><p class="empty">Loading…</p></div>';
+  let loaded = false;
+  el.addEventListener('toggle', async () => {
+    if (!el.open || loaded) return; loaded = true;
+    const body = el.querySelector('.body');
+    try {
+      const verses = await loader();
+      body.innerHTML = verses.map(([b, c, n, t]) => t
+          ? '<p data-k="' + mkey(b, c, n) + '" tabindex="0" role="button"><span class="vn">' + n + '</span>' + esc(t) + '</p>'
+          : '<p><span class="vn">' + n + '</span><span class="empty">This verse is not in the ' + tr.toUpperCase() + ' text.</span></p>').join('')
+        + '<a class="niv" href="' + niv(ref) + '" target="_blank" rel="noopener">Read ' + esc(ref) + ' in the NIV ↗</a>';
+      applyMarks(body);
+    } catch { body.innerHTML = '<p class="empty">Could not load this chapter. Try again.</p>'; loaded = false; }
+  });
+  return el;
+}
+
+async function renderDay(){
+  const d = viewDay, p = PLAN[d-1];
+  $('prev').disabled = d === 1; $('next').disabled = d === 365;
+  $('prev-n').textContent = Math.max(1, d-1); $('next-n').textContent = Math.min(365, d+1);
+  const box = $('readings'); box.innerHTML = '';
+  box.appendChild(readingCard(p.nt.ref, '<span class="tag nt">New Testament</span>', p.nt.ref, async () => {
+    const bk = await bookText(tr, p.nt.b), vs = bk[p.nt.c-1];
+    const out = []; for (let v = p.nt.v1; v <= p.nt.v2; v++) out.push([p.nt.b, p.nt.c, v, vs[v-1]]); return out;
+  }));
+  for (const o of p.ot){
+    box.appendChild(readingCard(o.ref, o.linked ? '<span class="tag link">Linked</span>' : '<span class="tag">Old Testament</span>', o.ref, async () => {
+      const bk = await bookText(tr, o.b); return bk[o.c-1].map((t, i) => [o.b, o.c, i+1, t]);
+    }));
+  }
+  box.firstChild.open = true;
+
+  const cw = $('conns'); cw.innerHTML = '';
+  $('conn-wrap').hidden = !p.links.length;
+  for (const i of p.links){
+    const l = LINKS[i], n = l.nt, o = l.ot;
+    const div = document.createElement('div'); div.className = 'pair';
+    div.innerHTML = '<p class="r">' + esc(l.ntRef) + '</p><q class="nt"></q><p class="arrow">draws on</p><p class="r">' + esc(l.otRef) + '</p><q class="ot"></q><span class="kind">' + (l.kind === 'quote' ? 'Quotation' : 'Quotation or allusion') + ' · <a class="niv" style="min-height:0" href="' + niv(l.otRef) + '" target="_blank" rel="noopener">NIV ↗</a></span>';
+    cw.appendChild(div);
+    verseText(n[0], n[1], n[2], n[3], n[4]).then(t => div.querySelector('.nt').textContent = t);
+    verseText(o[0], o[1], o[2], o[3], o[4]).then(t => div.querySelector('.ot').textContent = t);
+  }
+
+  const dv = DEVOS[d], body = $('devo-body');
+  if (dv){
+    $('devo-title').textContent = dv.title;
+    const paras = s => s.split(/\n\n/).map(x => '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>').join('');
+    if (dv.history){
+      body.innerHTML = '<h3>Historical setting</h3>' + paras(dv.history)
+        + '<h3>Key Greek words</h3><div class="gk">' + dv.greek.map(g =>
+            '<div class="gw"><div class="gh"><span class="gr" lang="grc">' + esc(g.word) + '</span><span class="tl">' + esc(g.translit) + '</span><span class="gref">' + esc(g.ref) + '</span></div><p>' + esc(g.meaning) + '</p></div>').join('') + '</div>'
+        + '<h3>Theology</h3>' + paras(dv.theology)
+        + '<h3>The early church</h3>' + paras(dv.fathers)
+        + (dv.explain ? '<h3>How the Old Testament fits</h3>' + paras(dv.explain) : '')
+        + '<div class="qbox"><div class="label">Study question</div><p>' + esc(dv.question) + '</p></div>';
+    } else {
+    body.innerHTML = '<h3>Reflection</h3>' + paras(dv.reflection)
+      + (dv.explain ? '<h3>How the Old Testament fits</h3>' + paras(dv.explain) : '')
+      + '<div class="qbox"><div class="label">To think about</div><p>' + esc(dv.question) + '</p></div>';
+    }
+  } else {
+    $('devo-title').textContent = 'Reflection';
+    body.innerHTML = '<p class="empty">The written devotional for this day is still being prepared. The readings and Old Testament connections above are ready.</p>';
+  }
+  renderComplete();
+  renderHero();
+}
+
+function renderComplete(){
+  const b = $('complete'), isDone = !!done[viewDay];
+  b.textContent = isDone ? '✓ Day ' + viewDay + ' complete' : 'Mark day ' + viewDay + ' complete';
+  b.classList.toggle('is-done', isDone);
+}
+
+function renderPlan(){
+  const nd = nextDay();
+  let html = '';
+  for (let start = 1; start <= 365; start += 30){
+    const end = Math.min(365, start + 29);
+    html += '<div class="month">Days ' + start + '–' + end + '</div><div class="grid">';
+    for (let d = start; d <= end; d++){
+      const p = PLAN[d-1];
+      const cls = 'cell' + (done[d] ? ' d' : '') + (d === nd ? ' c' : '') + (p.links.length ? ' l' : '');
+      html += '<button class="' + cls + '" type="button" data-day="' + d + '" aria-label="Day ' + d + ', ' + esc(p.nt.ref) + (done[d] ? ', done' : '') + '">' + d + '</button>';
+    }
+    html += '</div>';
+  }
+  $('planlist').innerHTML = html;
+}
+
+async function save(d, on){
+  if (on) done[d] = ymd(new Date()); else delete done[d];
+  LS.set('tt-done', done);
+  renderStats(); renderComplete(); renderHero();
+  if (col){
+    try {
+      if (on) await db.doc(col + '/d' + pad(d)).set({ day: d, date: done[d], at: Date.now() });
+      else await db.doc(col + '/d' + pad(d)).delete();
+      $('save-note').textContent = 'Saved online';
+    } catch { $('save-note').textContent = 'Saved on this device only'; }
+  } else $('save-note').textContent = 'Saved on this device';
+}
+
+function route(){
+  const h = location.hash.slice(1);
+  const m = h.match(/^day-(\d+)$/);
+  const v = ['plan','about','notes'].includes(h) ? h : 'today';
+  if (m) viewDay = Math.min(365, Math.max(1, +m[1]));
+  else if (v === 'today' && (h === 'today' || viewDay == null)) viewDay = nextDay();
+  if (viewDay == null) viewDay = nextDay();
+  closeSheet();
+  if (v === 'notes') renderNotes();
+  for (const k of ['today','plan','about','notes']){
+    $('v-' + k).hidden = k !== v;
+    $('tab-' + k).toggleAttribute('aria-current', k === v);
+    if (k === v) $('tab-' + k).setAttribute('aria-current', 'page');
+  }
+  if (v === 'plan') renderPlan();
+  if (v === 'today') renderDay();
+}
+
+function setTr(t){
+  tr = t; LS.set('tt-tr', t);
+  $('tr-web').setAttribute('aria-pressed', t === 'web'); $('tr-kjv').setAttribute('aria-pressed', t === 'kjv');
+  if (!PLAN.length || viewDay == null) return;
+  if (!$('v-today').hidden) renderDay(); else renderHero();
+}
+
+$('tr-web').addEventListener('click', () => setTr('web'));
+$('tr-kjv').addEventListener('click', () => setTr('kjv'));
+$('prev').addEventListener('click', () => { location.hash = 'day-' + (viewDay - 1); scrollTo(0, 0); });
+$('next').addEventListener('click', () => { location.hash = 'day-' + (viewDay + 1); scrollTo(0, 0); });
+$('complete').addEventListener('click', () => save(viewDay, !done[viewDay]));
+$('planlist').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b){ location.hash = 'day-' + b.dataset.day; scrollTo(0, 0); } });
+addEventListener('hashchange', route);
+$('readings').addEventListener('click', e => { const p = e.target.closest('p[data-k]'); if (p) openSheet(p.dataset.k); });
+$('readings').addEventListener('keydown', e => { const p = e.target.closest('p[data-k]'); if (p && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openSheet(p.dataset.k); } });
+document.querySelector('.colors').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) setSheetColor(b.dataset.c); });
+$('sheet-close').addEventListener('click', closeSheet);
+$('sheet-save').addEventListener('click', () => {
+  const k = sheetKey, note = $('note-text').value.trim();
+  if (!k) return;
+  const [b, c, v] = k.split('-').map(Number);
+  saveMark(k, sheetColor || note ? { b, c, v, color: sheetColor, note, at: Date.now() } : null);
+  closeSheet();
+});
+$('sheet-del').addEventListener('click', () => { if (sheetKey) saveMark(sheetKey, null); closeSheet(); });
+$('notelist').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) openSheet(b.dataset.edit); });
+for (const [id, f] of [['f-all','all'],['f-notes','notes']]) $(id).addEventListener('click', () => {
+  noteFilter = f; $('f-all').setAttribute('aria-pressed', f === 'all'); $('f-notes').setAttribute('aria-pressed', f === 'notes'); renderNotes();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+
+// ---------- Supabase (used when hosted outside Claude, with config.js filled in) ----------
+// No sign-in: each device picks a name; rows are stored per household and name.
+let sb = null, HH = null;
+function refreshViews(){
+  renderStats();
+  if (!$('v-today').hidden) { renderComplete(); renderHero(); applyMarks($('readings')); }
+  else if (!$('v-plan').hidden) renderPlan();
+  if (!$('v-notes').hidden) renderNotes();
+}
+function loadSupabase(){
+  const url = window.TT_SUPABASE_URL, key = window.TT_SUPABASE_ANON_KEY; HH = window.TT_HOUSEHOLD_CODE;
+  if (!url || !key || !HH || /YOUR_/.test(url + key + HH)) return Promise.resolve(null);
+  return new Promise(res => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    // the household code travels as a header; the database only shows rows with the same code
+    s.onload = () => res(window.supabase.createClient(url, key, { global: { headers: { 'x-household': HH } }, auth: { persistSession: false } }));
+    s.onerror = () => res(null);
+    document.head.appendChild(s);
+  });
+}
+// Same small interface the rest of the app uses: db.doc(path).set(data) / .delete()
+function sbShim(){
+  const ok = r => { if (r.error) throw r.error; };
+  return { doc(path){
+    if (path.startsWith(mcol + '/')){
+      const key = path.slice(mcol.length + 1);
+      return { set: async data => ok(await sb.from('marks').upsert({ household: HH, person: uid, key, data }, { onConflict: 'household,person,key' })),
+               delete: async () => ok(await sb.from('marks').delete().eq('person', uid).eq('key', key)) };
+    }
+    const day = parseInt(path.split('/').pop().slice(1), 10);
+    return { set: async x => ok(await sb.from('progress').upsert({ household: HH, person: uid, day, date: x.date }, { onConflict: 'household,person,day' })),
+             delete: async () => ok(await sb.from('progress').delete().eq('person', uid).eq('day', day)) };
+  } };
+}
+async function sbPull(){
+  if (!uid) return;
+  const me = uid;
+  const [p, m] = await Promise.all([sb.from('progress').select('day,date').eq('person', me), sb.from('marks').select('key,data').eq('person', me)]);
+  if (p.error || m.error || me !== uid) return;
+  const rd = {}, rm = {};
+  for (const r of p.data) rd[r.day] = r.date;
+  for (const r of m.data) rm[r.key] = r.data;
+  // the first name chosen on this device receives anything saved here before
+  if (LS.get('tt-merged', null) == null){
+    for (const [d, date] of Object.entries(done)) if (!rd[d]) { rd[d] = date; db.doc(col + '/d' + pad(+d)).set({ date }).catch(() => {}); }
+    for (const [k, x] of Object.entries(marks)) if (!rm[k]) { rm[k] = x; db.doc(mcol + '/' + k).set(x).catch(() => {}); }
+    LS.set('tt-merged', uid);
+  }
+  done = rd; marks = rm; LS.set('tt-done', done); LS.set('tt-marks', marks);
+  refreshViews();
+}
+async function setPerson(name){
+  if (name === uid) return;
+  LS.set('tt-person', name);
+  if (uid){ done = {}; marks = {}; LS.set('tt-done', done); LS.set('tt-marks', marks); refreshViews(); }
+  uid = name; col = 'data/people/' + name; mcol = col + '/marks'; db = sbShim();
+  $('who').hidden = true;
+  $('who-name').textContent = name;
+  document.querySelectorAll('#who-btns button').forEach(b => b.className = b.dataset.p === name ? 'prime' : 'ghost');
+  $('store-note').textContent = 'Progress, highlights and notes are saved online for each name, so they follow you across devices.';
+  await sbPull();
+}
+async function connectSupabase(){
+  sb = await loadSupabase();
+  if (!sb) { $('store-note').textContent = 'Progress is saved in this browser.'; return; }
+  const people = (window.TT_PEOPLE && window.TT_PEOPLE.length) ? window.TT_PEOPLE : ['Reader 1', 'Reader 2'];
+  for (const box of ['who-btns', 'who-first']) for (const n of people){
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.p = n; b.textContent = n;
+    b.className = box === 'who-first' ? 'prime' : 'ghost';
+    b.addEventListener('click', () => setPerson(n));
+    $(box).appendChild(b);
+  }
+  $('acct').hidden = false;
+  const saved = LS.get('tt-person', null);
+  if (saved && people.includes(saved)) await setPerson(saved);
+  else $('who').hidden = false;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sbPull(); });
+}
+
+async function connectDb(){
+  try {
+    db = await window.claude?.use?.('db');
+    const user = await window.claude?.use?.('user');
+    if (!db || !user) { db = null; return connectSupabase(); }
+    uid = await user.id();
+    col = 'data/users/' + uid;
+    db.collection(col).onSnapshot(snap => {
+      if (snap.metadata && snap.metadata.fromCache && !snap.docs.length) return;
+      const remote = {};
+      for (const s of snap.docs){ const x = s.data(); if (x && x.day) remote[x.day] = x.date; }
+      // first time on the account: carry over anything saved on this device
+      for (const [d, date] of Object.entries(done)) if (!remote[d] && !LS.get('tt-synced', false)) {
+        remote[d] = date; db.doc(col + '/d' + pad(+d)).set({ day: +d, date, at: Date.now() }).catch(() => {});
+      }
+      LS.set('tt-synced', true);
+      done = remote; LS.set('tt-done', done);
+      renderStats(); if (!$('v-today').hidden) { renderComplete(); renderHero(); } else if (!$('v-plan').hidden) renderPlan();
+    }, () => {});
+    mcol = col + '/lists/marks';
+    db.collection(mcol).onSnapshot(snap => {
+      if (snap.metadata && snap.metadata.fromCache && !snap.docs.length) return;
+      const remote = {};
+      for (const s of snap.docs){ const x = s.data(); if (x && x.b != null) remote[s.id] = x; }
+      if (!LS.get('tt-marks-synced', false)){
+        for (const [k, m] of Object.entries(marks)) if (!remote[k]) { remote[k] = m; db.doc(mcol + '/' + k).set(m).catch(() => {}); }
+        LS.set('tt-marks-synced', true);
+      }
+      marks = remote; LS.set('tt-marks', marks);
+      applyMarks($('readings'));
+      if (!$('v-notes').hidden) renderNotes();
+    }, () => {});
+    $('store-note').textContent = 'Progress, highlights and notes are saved to your Claude account, so they follow you across devices.';
+  } catch { db = null; if (!sb) connectSupabase().catch(() => {}); }
+}
+
+Promise.all(['books.json','plan.json','links.json','devotionals.json'].map(f => fetch(f).then(r => r.json())))
+  .then(([b, p, l, dv]) => {
+    BOOKS = b; PLAN = p; LINKS = l; for (const x of dv) DEVOS[x.day] = x;
+    setTr(tr); renderStats(); route(); connectDb();
+    // keep an open note across page updates
+    const hot = window.claude?.hot;
+    hot?.snapshot?.(() => sheetKey ? { k: sheetKey, note: $('note-text').value, color: sheetColor } : {});
+    const restore = async d => { if (d && d.k){ await openSheet(d.k); $('note-text').value = d.note || ''; setSheetColor(d.color || ''); } };
+    if (hot?.ready) hot.ready(restore); else restore(hot?.data);
+  })
+  .catch(() => { $('hero-ref').textContent = 'The plan could not load. Please reopen the page.'; });
+}
+addEventListener("scroll", () => document.querySelector("header.band").classList.toggle("stuck", scrollY > 4), {passive:true});
+</script>
+</body>
+</html>
